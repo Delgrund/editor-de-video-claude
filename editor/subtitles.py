@@ -93,10 +93,10 @@ def area_legenda(W: int, H: int, texto: str) -> tuple[int, int, int, int]:
     return x0, y0, min(W, x0 + larg), min(H, y1)
 
 
-def gerar(pal: list[dict], W: int, H: int, cfg_leg: dict, ass_out: Path, srt_out: Path, dur_total: float) -> int:
+def gerar(pal: list[dict], W: int, H: int, cfg_leg: dict, ass_out: Path, srt_out: Path, dur_total: float, fps=30) -> int:
     if cfg_leg.get("modo") == "dinamico":       # legendas dinamicas: editor/legenda_dinamica.py
         from . import legenda_dinamica
-        return legenda_dinamica.gerar(pal, W, H, cfg_leg, ass_out, srt_out, dur_total)
+        return legenda_dinamica.gerar(pal, W, H, cfg_leg, ass_out, srt_out, dur_total, fps)
     vertical = H > W
     maxp = int(cfg_leg.get("max_palavras", 4)) if vertical else 9
     maxc = 26 if vertical else 42

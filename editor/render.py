@@ -4,7 +4,7 @@ Etapas (todas com arquivos intermediarios versionados em 03_render/vNNN/<formato
   1. segmentos: cada clipe vira um MKV (x264 CRF14 + PCM) ja reenquadrado, tonemapeado e corrigido
   2. montagem: concat / xfade (video) e concat / acrossfade (stems de audio)
   3. mixagem: voz tratada + ambiente + musica com ducking -> loudnorm 2 passadas
-  4. legendas: transcricao local do stem de voz -> ASS
+  4. legendas: transcricao local do stem de voz -> ASS ou faixa RGBA
   5. final: overlays animados + legendas + fades -> MP4 (H.264 High, bt709, faststart)
 """
 from __future__ import annotations
@@ -445,9 +445,18 @@ def renderizar(edl: dict, proj: Path, cfg: dict, formato: str, versao: str, rapi
             pal = audio_tools.palavras(trans_voz, cfg["legendas"].get("glossario"))
             ass = pasta / "legendas.ass"
             # a EDL pode trazer, por video, os controles das legendas dinamicas (modo, trechos, chaves...)
-            leg = {**cfg["legendas"], **{k: v for k, v in edl.get("legendas", {}).items()
-                                         if k in ("modo", "estilo_dinamico", "trechos", "chaves", "aparencias", "ancora", "versao_visual")}}
-            n_leg = subtitles.gerar(pal, W, H, leg, ass, pasta / "legendas.srt", T)
+            from . import prefs
+            controles = ("modo", "estilo_dinamico", "trechos", "chaves", "aparencias", "ancora", "versao_visual")
+            leg = {**cfg["legendas"], **{k: v for k, v in edl["legendas"].items() if k in controles}}
+            if edl["legendas"].get("preset") == "cinetica-gradiente-v1":
+                leg = prefs.carregar(extra={"legendas": edl["legendas"]})["legendas"]
+            elif "cinetica" in edl["legendas"]:
+                leg = prefs._merge(leg, {"cinetica": edl["legendas"]["cinetica"]})
+            if leg.get("modo") == "dinamico" and leg.get("estilo_dinamico") == "cinetica-gradiente-v1":
+                ass = pasta / "legendas.mov"
+                from .legenda_cinetica import medir_rostos
+                leg["_rostos_cinetica"] = medir_rostos(base, W, H, fps, T)
+            n_leg = subtitles.gerar(pal, W, H, leg, ass, pasta / "legendas.srt", T, fps=fps)
             if n_leg == 0:
                 ass = None
         # ---- graficos
@@ -483,7 +492,16 @@ def renderizar(edl: dict, proj: Path, cfg: dict, formato: str, versao: str, rapi
             d = float(tr.get("duracao_fade_final", 0.8))
             pos_f.append(f"fade=t=out:st={max(0, T - d):.3f}:d={d}")
         if ass:
-            pos_f.append("subtitles=legendas.ass")
+            if ass.suffix == ".mov":
+                inputs += ["-i", ass.name]
+                if pos_f:
+                    filtros.append(f"[{cur}]{','.join(pos_f)}[antes_legenda]")
+                    cur = "antes_legenda"
+                    pos_f.clear()
+                filtros.append(f"[{cur}][{idx}:v]overlay=eof_action=pass:repeatlast=0[cartaz]")
+                cur = "cartaz"
+            else:
+                pos_f.append("subtitles=legendas.ass")
         pos_f.append("format=yuv420p")
         filtros.append(f"[{cur}]{','.join(pos_f)}[vout]")
         fc = ";".join(filtros)

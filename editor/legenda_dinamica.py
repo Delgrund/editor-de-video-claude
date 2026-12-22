@@ -1,4 +1,4 @@
-"""LEGENDAS DINAMICAS: blocos curtos, entrada palavra a palavra e aparencias nomeadas, tudo em ASS (libass).
+"""LEGENDAS DINAMICAS: blocos curtos, entrada palavra a palavra e aparencias nomeadas, em ASS ou faixa RGBA.
 
 Liga-se por `legendas: {modo: dinamico}` (subtitles.gerar chama este modulo). Sem isso nada muda.
 
@@ -588,8 +588,11 @@ def _emitir_chave(ctx: _Ctx, b: dict, ap: dict, ancora):
     ctx.add(2, t_chave, fim, est_k, f"\\an2\\pos({cx:.1f},{y_k:.1f}){sc}{fad}", chave)
 
 
-def gerar(pal: list[dict], W: int, H: int, cfg_leg: dict, ass_out: Path, srt_out: Path, dur_total: float) -> int:
+def gerar(pal: list[dict], W: int, H: int, cfg_leg: dict, ass_out: Path, srt_out: Path, dur_total: float, fps=30) -> int:
     """Mesma assinatura de subtitles.gerar. Devolve o numero de blocos."""
+    if cfg_leg.get("estilo_dinamico") == "cinetica-gradiente-v1":
+        from . import legenda_cinetica
+        return legenda_cinetica.gerar(pal, W, H, cfg_leg, ass_out.with_suffix(".mov"), srt_out, dur_total, fps)
     aps = resolver_aparencias(cfg_leg)
     pal = marcar_chaves(completar_tempos(pal), cfg_leg)
     if cfg_leg.get("versao_visual") == 2:

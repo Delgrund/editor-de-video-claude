@@ -1,0 +1,21 @@
+# Opcional. Centros verticais em frações do quadro.
+legendas:
+  modo: dinamico
+  estilo_dinamico: cinetica-gradiente-v1
+  cinetica:
+    gradientes:
+      azul: ["#090596", "#0B18D6", "#009EFF", "#00BFFF", "#0041F1"]
+      quente: ["#9D0025", "#F20917", "#FF6200", "#FFB000", "#8C0029"]
+    familias: [azul, quente]
+    posicoes: [meio, topo, baixo]
+    centros: {topo: 0.19, meio: 0.63, baixo: 0.76}
+    largura: 0.87
+    variacao: [1.0, 0.84, 0.96, 1.095, 0.91]
+    tracking: -0.054
+    tracking_apoio: -0.012
+    espaco_apoio: 0.26
+    pop: 0.06
+    blur_entrada: 0.009
+    entrada_ms: 175
+    max_palavras: 5
+    limite_superior: {meio: 0.53}

@@ -112,6 +112,10 @@ necessário para o editor.
 
 Legendas: [dinâmicas](docs/legendas-dinamicas.md) e [preset creme](docs/preset-legenda-creme.md).
 
+Opcional: a legenda cinética com gradiente `cinetica-gradiente-v1` (palavra de destaque gigante, sempre na frente
+da pessoa). Não é o padrão: peça pelo nome ou ponha `preset: cinetica-gradiente-v1` em `legendas`. Detalhes no
+[guia da legenda cinética](docs/legenda-cinetica.md).
+
 ## Limitações
 
 - A seleção automática mede qualidade técnica, não emoção. Revise o resultado.
