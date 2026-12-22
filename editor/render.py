@@ -10,6 +10,7 @@ Etapas (todas com arquivos intermediarios versionados em 03_render/vNNN/<formato
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import threading
 import time
@@ -283,6 +284,28 @@ def _loudnorm_medir(arq: Path, alvo: float, tp: float) -> dict:
     return json.loads(txt[txt.rfind("{"): txt.rfind("}") + 1])
 
 
+def _normalizar(pasta: Path, pre: Path, ca: dict) -> tuple[Path, dict]:
+    """Loudness em 2 passadas. Mixagem muda (LUFS -inf) passa direto: nao ha o que normalizar."""
+    final = pasta / "mix_final.wav"
+    m = _loudnorm_medir(pre, ca["lufs"], ca["true_peak"])
+    if not math.isfinite(float(m["input_i"])):
+        log("AVISO: o material nao tem som e nao ha trilha; o video sai mudo.")
+        shutil.copy(pre, final)
+        return final, m
+    run(["ffmpeg", "-i", pre.name, "-af",
+         f"loudnorm=I={ca['lufs']}:TP={ca['true_peak']}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
+         f"aresample=48000", "-c:a", "pcm_s24le", "mix_ln.wav"], cwd=pasta, desc="Normalizando loudness")
+    # ajuste fino: mede o resultado e corrige o ganho residual com limitador de pico (alvo exato)
+    from .qc import _ebur128
+    med = _ebur128(pasta / "mix_ln.wav").get("lufs", ca["lufs"])
+    ganho = ca["lufs"] - med
+    lim = 10 ** ((ca["true_peak"] - 0.5) / 20)
+    run(["ffmpeg", "-i", "mix_ln.wav", "-af", f"volume={ganho:.2f}dB,alimiter=limit={lim:.4f}:attack=3:release=60:level=0,"
+         "aresample=48000", "-c:a", "pcm_s24le", final.name], cwd=pasta)
+    return final, m
+
+
 def fim_da_voz(wav: Path, limiar_db: float = -42.0) -> float | None:
     """Ultimo instante com voz no stem (envelope de 10 ms acima do limiar). None se nao houver voz."""
     cp = run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], quiet=True, texto=False)
@@ -359,20 +382,7 @@ def mixar(edl: dict, segs, trans, pasta: Path, cfg: dict, T: float) -> dict:
     pre = pasta / "mix_pre.wav"
     run(["ffmpeg", "-i", musf.name, "-i", amb.name, "-i", voz.name, "-filter_complex", fc, "-map", "[m]",
          "-c:a", "pcm_s24le", pre.name], cwd=pasta, desc="Mixando (ducking)")
-    # ---- loudness em 2 passadas
-    m = _loudnorm_medir(pre, ca["lufs"], ca["true_peak"])
-    final = pasta / "mix_final.wav"
-    run(["ffmpeg", "-i", pre.name, "-af",
-         f"loudnorm=I={ca['lufs']}:TP={ca['true_peak']}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
-         f"aresample=48000", "-c:a", "pcm_s24le", "mix_ln.wav"], cwd=pasta, desc="Normalizando loudness")
-    # ajuste fino: mede o resultado e corrige o ganho residual com limitador de pico (alvo exato)
-    from .qc import _ebur128
-    med = _ebur128(pasta / "mix_ln.wav").get("lufs", ca["lufs"])
-    ganho = ca["lufs"] - med
-    lim = 10 ** ((ca["true_peak"] - 0.5) / 20)
-    run(["ffmpeg", "-i", "mix_ln.wav", "-af", f"volume={ganho:.2f}dB,alimiter=limit={lim:.4f}:attack=3:release=60:level=0,"
-         "aresample=48000", "-c:a", "pcm_s24le", final.name], cwd=pasta)
+    final, m = _normalizar(pasta, pre, ca)
     return {"final": final, "voz": voz, "musica": musf, "ambiente": amb, "tem_voz": tem_voz, "loudnorm_medido": m}
 
 

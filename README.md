@@ -17,6 +17,17 @@ como as folhas de contato e as transcrições.)
 - Sincroniza câmeras e gravador pelo som
 - Copia o ritmo e a cor de um vídeo de referência
 
+## Antes de tudo: Python, FFmpeg e Node.js
+
+O editor não funciona sem estes programas no seu PC. Eles não vêm no repositório: o `instalar.bat` baixa o que
+faltar (pelo `winget`), ou você pode instalar antes, pela página oficial:
+
+| Programa | Para quê | Onde baixar |
+|---|---|---|
+| Python 3.14 | o editor inteiro | [python.org](https://www.python.org/downloads/) |
+| FFmpeg | cortar, renderizar e exportar | [ffmpeg.org](https://ffmpeg.org/download.html) |
+| Node.js (LTS) | motion design (Remotion e HyperFrames) | [nodejs.org](https://nodejs.org/) |
+
 ## Requisitos
 
 - Windows 10 ou 11 de 64 bits, com `winget` (vem no "Instalador de Aplicativo" da Microsoft Store)
