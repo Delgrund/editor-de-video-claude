@@ -1,0 +1,16 @@
+numpy==2.5.4
+opencv-python==5.0.0.93
+scenedetect==0.7.3
+librosa==1.0.0
+soundfile==0.14.0
+soxr==1.1.0
+scipy==1.18.1
+numba==0.68.1
+faster-whisper==1.2.1
+pillow==13.0.0
+PyYAML==6.0.3
+psutil==7.2.2
+pypdf==7.2.0
+pytest==9.2.0
+skia-python==144.1
+earshot @ https://github.com/Leonxlnx/earshot/archive/7a7f7c5.zip

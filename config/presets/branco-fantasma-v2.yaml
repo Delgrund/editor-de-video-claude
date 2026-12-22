@@ -1,0 +1,10 @@
+# Efeito opcional para outros projetos. Não integra a prova 05.
+legendas:
+  modo: dinamico
+  versao_visual: 2
+  estilo_dinamico: branco-fantasma
+  aparencias:
+    branco-fantasma:
+      max_palavras: 4
+      contador: true
+      duas_linhas: true

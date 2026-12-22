@@ -1,0 +1,12 @@
+# Conteudo autoral: cinematografico, planos longos, grade discreto (teal/orange suave).
+familia_visual: analogica
+receita: cinematografico
+duracao: 60
+formato: ["16:9"]
+ritmo: {plano_medio: 3.5, plano_min: 1.5, plano_max: 8.0, abertura_rapida: false}
+selecao: {ordem: "variedade"}
+cor: {preset: cinematico, forca_wb: 0.5, intensidade_lut: 0.5}
+# Contencao: grao fino no filme todo, leak so onde o plano estiver marcado como emocao.
+overlays: {grao: 0.20, light_leak: {opacidade: 0.4, somente_em: emocao}}
+transicoes: {padrao: corte, abrir_do_preto: true, fechar_no_preto: true, duracao_fade_final: 2.0}
+graficos: {fonte_titulo: georgia.ttf, animacao: fade}

@@ -1,0 +1,8 @@
+# LEGENDAS DINAMICAS (editor/legenda_dinamica.py). Nao e padrao de ninguem: so vale quando pedido.
+# Uso: `legendas: {preset: legendas-dinamicas}` num perfil/cliente/projeto, ou `legendas.modo: dinamico`.
+# Estilo por trecho, ancora, palavras-chave: docs/legendas-dinamicas.md. Fontes: config/fontes/{poppins,playfair}.
+legendas:
+  modo: dinamico
+  estilo_dinamico: creme-pesado    # creme-pesado | branco-fantasma | chave-editorial (ou variante em `aparencias`)
+  # trechos: [{de: 0, ate: 12, estilo: creme-pesado, ancora: terco_inferior}, ...]   # segundos da timeline
+  # chaves: [palavra, "outra@12.4"]                                                   # palavras-chave

@@ -1,0 +1,16 @@
+# Modelo de cliente. Copie para config/clientes/<slug>.yaml.
+# Exigencias especificas do cliente vencem as preferencias gerais e o perfil.
+nome: "Nome do Cliente"
+graficos:
+  cor_destaque: "#C8102E"       # cor da marca
+  fonte_titulo: "config/fontes/MarcaBold.ttf"
+  logo: "config/clientes/logos/cliente.png"
+  marca_dagua: false
+cor:
+  preset: comercial
+  intensidade: 0.8
+audio:
+  lufs: -14
+observacoes: |
+  - Nunca mostrar a cozinha suja / area de servico.
+  - Sempre terminar com o prato assinatura.

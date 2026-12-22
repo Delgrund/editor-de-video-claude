@@ -1,0 +1,10 @@
+# Comercial: identidade visual do cliente, limpo, contraste controlado, logo e CTA.
+familia_visual: digital
+receita: publi
+duracao: 30
+formato: ["16:9", "9:16"]
+ritmo: {plano_medio: 2.2, plano_min: 1.0, plano_max: 4.0}
+selecao: {peso_rostos: 0.15, peso_movimento: 0.10, peso_cor: 0.05, ordem: "variedade"}
+cor: {preset: comercial, forca_wb: 0.8, alvo_rg: 1.0, alvo_bg: 1.0}
+audio: {audio_clipes: mudo}
+graficos: {marca_dagua: true, cartela_final: true}

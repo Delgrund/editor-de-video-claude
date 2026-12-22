@@ -1,0 +1,19 @@
+# PRESET DE LEGENDA: creme, Poppins ExtraBold, caixa baixa, letras juntas, sem caixa e sem contorno.
+# Inspirado no anuncio do Base Captions (Fernando Luz); a fonte original nao foi revelada, Poppins ExtraBold e o
+# equivalente gratuito (OFL, em config/fontes/poppins). NAO e padrao de ninguem: so vale quando pedido.
+# Uso: `legendas: {preset: legenda-creme-extrabold}` num perfil, cliente ou projeto. Passo a passo: docs/preset-legenda-creme.md.
+# Nao define `ativo`: ligar ou nao a legenda continua sendo do perfil.
+legendas:
+  fonte: Poppins ExtraBold      # nome de familia instalado no Windows (libass acha pelo nome)
+  caixa: baixa
+  cor: "#F3E5C3"
+  espacamento: -2               # tracking fechado, em px do quadro (ASS Spacing)
+  contorno: 0                   # sem contorno
+  sombra: 3                     # so para leitura
+  desfoque: 0                   # \blur borra o proprio texto (testado em video real): nao usar
+  escala_fonte: 1.12            # ExtraBold fica menor que a Segoe no mesmo tamanho
+  palavra_ativa: false          # blocos estaticos
+  max_palavras: 4               # blocos curtos (2 a 4 palavras; 1 so se a pausa/pontuacao obrigar)
+  destaque: []                  # opcional: ex. [pode, agora]; so essas palavras mudam
+  destaque_cor: "#F2B84B"
+  destaque_escala: 1.12

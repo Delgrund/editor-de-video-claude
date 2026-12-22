@@ -1,0 +1,13 @@
+# Gastronomia: imagens apetitosas, ritmo envolvente, cores reais e quentes (sem exagero).
+familia_visual: digital
+receita: publi
+duracao: 30
+formato: ["9:16"]
+ritmo: {plano_medio: 1.6, plano_min: 0.7, plano_max: 3.5, abertura_rapida: true}
+selecao: {peso_rostos: 0.05, peso_movimento: 0.15, peso_cor: 0.15, ordem: "variedade"}
+camera_lenta: {auto: true, fator: 0.5, proporcao: 0.35}
+cor: {preset: gastronomia, forca_wb: 0.4, alvo_rg: 1.03, alvo_bg: 0.96, luma_alvo: 0.48}
+audio: {audio_clipes: ambiente, ambiente_db: -18.0}   # som de chapa/fritura ajuda o apetite
+transicoes: {padrao: corte, fechar_no_preto: true}
+graficos: {fonte_titulo: bahnschrift.ttf, fonte_texto: bahnschrift.ttf, cartela_final: true}
+zoom: {emendas: false}   # o movimento vem da camera

@@ -1,0 +1,12 @@
+# Aniversario / eventos sociais: alegre, natural, cronologico, preserva momentos-chave (parabens, bolo, abracos).
+familia_visual: analogica
+receita: vlog
+duracao: 45
+formato: ["9:16"]
+ritmo: {plano_medio: 2.2, plano_min: 1.0, plano_max: 5.0, abertura_rapida: true}
+selecao: {peso_rostos: 0.25, peso_movimento: 0.10, peso_cor: 0.05, ordem: "cronologica"}
+camera_lenta: {auto: true, fator: 0.5, proporcao: 0.3}
+cor: {preset: evento, forca_wb: 0.55, alvo_rg: 1.02, alvo_bg: 0.98, luma_alvo: 0.48}
+audio: {audio_clipes: ambiente, ambiente_db: -20.0}
+transicoes: {padrao: corte, abrir_do_preto: true, fechar_no_preto: true, duracao_fade_final: 1.0}
+graficos: {fonte_titulo: seguisb.ttf, fonte_texto: segoeui.ttf, cor_destaque: "#F5D58A"}

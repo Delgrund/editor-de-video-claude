@@ -1,0 +1,28 @@
+# Prova 05 aprovada. Uso opcional.
+legendas:
+  modo: dinamico
+  versao_visual: 2
+  estilo_dinamico: creme-pesado
+  aparencias:
+    creme-pesado:
+      layout: linha
+      fonte: Inter ExtraBold
+      cor: '#FFF0CE'
+      escala: 0.94
+      tracking: -0.085
+      caixa: baixa
+      max_palavras: 3
+      ancora: 0.69
+      entrada_ms: 42
+      saida_ms: 35
+      sombra:
+        blur: 18
+        alfa: '55'
+        dx: 0
+        dy: 5
+      fantasma:
+        tipo: horizontal
+        dx: 7
+        blur: 5
+        alfa: '86'
+        ms: 75

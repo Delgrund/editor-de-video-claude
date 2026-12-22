@@ -1,0 +1,10 @@
+# Reels genericos (ate 60 s): gancho nos 2 primeiros segundos, ritmo rapido, legendas grandes e seguras.
+familia_visual: digital
+receita: vertical
+duracao: 20
+formato: ["9:16"]
+ritmo: {plano_medio: 1.3, plano_min: 0.6, plano_max: 3.0, abertura_rapida: true}
+selecao: {peso_movimento: 0.20, ordem: "variedade"}
+cor: {preset: neutro}
+legendas: {ativo: auto, palavra_ativa: true, max_palavras: 3}
+transicoes: {padrao: corte, fechar_no_preto: false}

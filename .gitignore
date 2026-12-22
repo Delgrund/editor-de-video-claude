@@ -1,0 +1,72 @@
+# Ambiente, dependencias e caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+*.parcial
+
+# Modelos de IA (o instalador baixa)
+modelos/
+
+# Seus dados: configuracao pessoal, clientes e historico
+config/preferencias_gerais.yaml
+config/historico_correcoes.md
+config/clientes/*
+!config/clientes/_modelo.yaml
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+graphify-out/
+
+# Midia e material de cliente nunca entram
+*.mp4
+*.mov
+*.mxf
+*.avi
+*.mkv
+*.webm
+*.insv
+*.braw
+*.r3d
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.dng
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.raf
+*.heic
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+*.aif
+*.aiff
+# excecao: biblioteca de sons CC0 que acompanha a skill editing-videos
+!.claude/skills/editing-videos/library/**
+
+# Baixados pelo instalador (licenca ou origem propria)
+.claude/skills/motionmaxxing/runtime/vendor/gsap.min.js
+.claude/skills/hyperframes/
+.claude/skills/hyperframes-cli/
+.claude/skills/hyperframes-registry/
+.claude/skills/media-use/
+.claude/skills/reverse-any-video/
+.claude/skills/style-sampling/
+
+# Windows
+*.lnk
+Thumbs.db
+desktop.ini
+*.bak
+*.bak_v*

@@ -1,0 +1,33 @@
+# Prova 05 aprovada. Uso opcional. Marque a palavra em legendas.chaves.
+legendas:
+  modo: dinamico
+  versao_visual: 2
+  estilo_dinamico: chave-editorial
+  aparencias:
+    chave-editorial:
+      layout: chave
+      fonte: Inter SemiBold
+      cor: '#FFFFFF'
+      escala: 0.99
+      tracking: -0.065
+      caixa: baixa
+      max_palavras: 4
+      ancora: 0.78
+      entrada_ms: 45
+      saida_ms: 40
+      chave:
+        fonte: Instrument Serif
+        cor: '#FFEA00'
+        fator: 1.73
+        tracking: -0.045
+        sobreposicao: 0.8
+        largura_max: 0.85
+        entrada_ms: 60
+        auto: false
+        min_letras: 5
+        manter_ligacao: true
+      sombra:
+        blur: 16
+        alfa: '69'
+        dx: 0
+        dy: 5

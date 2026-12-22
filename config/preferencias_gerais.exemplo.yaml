@@ -1,0 +1,22 @@
+# Suas preferencias, validas para todos os videos. O instalador copia este arquivo para
+# preferencias_gerais.yaml (ignorado pelo git). Chaves disponiveis: PADRAO em editor/prefs.py.
+# workspace: D:\Edicao_Projetos    # padrao: %USERPROFILE%\Videos\Edicao_Projetos (use caminho sem acentos)
+idioma: pt
+fps: 30
+audio:
+  lufs: -14.0
+  true_peak: -1.5
+  voz_prioridade: [fala_espontanea_do_video, gravacao_lida]
+# Teto de ampliacao digital sem perda visivel: "<resolucao gravada>_<resolucao da timeline>"
+zoom_maximo:
+  4k_1080p: 2.00
+  4k_4k: 1.15
+  1080p_1080p: 1.15
+  4k_9x16: 1.10
+  padrao: 1.10
+exportacao:
+  crf: 17
+  preset: slow
+# Orientacoes livres que o Claude le antes de planejar (o codigo nao le este campo).
+observacoes: |
+  - Sem efeito exagerado nem transicao aleatoria; cor e pele naturais.

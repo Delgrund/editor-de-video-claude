@@ -1,0 +1,16 @@
+# Casamento: emocional, natural, elegante; ordem cronologica; cortes mais longos.
+familia_visual: analogica
+receita: cinematografico
+duracao: 60
+formato: ["16:9"]
+ritmo: {plano_medio: 3.2, plano_min: 1.5, plano_max: 6.0, abertura_rapida: false}
+selecao: {peso_rostos: 0.30, peso_movimento: 0.05, peso_cor: 0.0, ordem: "cronologica"}
+camera_lenta: {auto: true, fator: 0.5, proporcao: 0.5}
+cor: {preset: casamento, forca_wb: 0.6, alvo_rg: 1.02, alvo_bg: 0.98, luma_alvo: 0.50, intensidade_lut: 0.5}
+# Contencao: grao fino no filme todo, leak so onde o plano estiver marcado como emocao.
+overlays: {grao: 0.20, light_leak: {opacidade: 0.4, somente_em: emocao}}
+audio: {audio_clipes: mudo, ducking: true}
+transicoes: {padrao: corte, entre_secoes: dissolver, duracao: 0.6, abrir_do_preto: true, fechar_no_preto: true, duracao_fade_final: 1.5}
+legendas: {ativo: false}
+graficos: {fonte_titulo: georgiai.ttf, fonte_texto: georgia.ttf, cor_destaque: "#F2E6D0", animacao: fade}
+zoom: {emendas: false}   # o movimento vem da camera
