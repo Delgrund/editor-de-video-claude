@@ -112,3 +112,10 @@ Legendas: [dinâmicas](docs/legendas-dinamicas.md) e [preset creme](docs/preset-
 ## Licença
 
 Código do editor: [MIT](LICENSE). Terceiros: [docs/terceiros.md](docs/terceiros.md).
+
+## Motion design
+
+O pacote traz o conjunto de motion: letreiros, lower thirds, logos, colagem, animacao desenhada, documentario
+narrado e Reels de storytelling, com uma base Remotion em `tools/remotion` e o HyperFrames. O guia de qual
+skill usar esta em [docs/motion-design.md](docs/motion-design.md). O `onetake`, baixado pelo instalador, e
+so para uso nao comercial.

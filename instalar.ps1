@@ -73,6 +73,23 @@ function Get-Arquivo($url, $destino, $sha256) {
     Move-Item -LiteralPath $tmp -Destination $destino
 }
 
+# Baixa um repositorio num commit fixo e copia as pastas pedidas para .claude\skills
+function Install-SkillsGitHub($repo, $commit, $mapa) {
+    $faltam = @($mapa.Keys | Where-Object { -not (Test-Path -LiteralPath "$raiz\.claude\skills\$_\SKILL.md") })
+    if (-not $faltam) { return }
+    Write-Host "skills de $repo..."
+    $tmp = Join-Path $env:TEMP "sk-$PID"
+    New-Item -ItemType Directory -Force $tmp | Out-Null
+    Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$repo/zip/$commit" -OutFile "$tmp\r.zip"
+    $topo = "$(($repo -split '/')[1])-$commit"
+    foreach ($n in $faltam) {
+        $interno = if ($mapa[$n]) { "$topo/$($mapa[$n])" } else { $topo }
+        Invoke-Nativo "extrair $n" { & "$env:SystemRoot\System32\tar.exe" -xf "$tmp\r.zip" -C $tmp $interno }
+        Copy-Item -LiteralPath (Join-Path $tmp $interno) -Destination "$raiz\.claude\skills\$n" -Recurse
+    }
+    Remove-Item -LiteralPath $tmp -Recurse -Force
+}
+
 Update-CaminhoSessao
 
 Write-Passo "1/8 Python 3.14"
@@ -164,6 +181,19 @@ if ($SemExtras) {
         }
         Remove-Item -LiteralPath $tmp -Recurse -Force
     }
+    # base Remotion do editor
+    Set-Location "$raiz\tools\remotion"
+    Invoke-Nativo "npm ci (Remotion)" { npm ci --no-audit --no-fund --loglevel=error }
+    Set-Location $raiz
+
+    # skills de motion que nao podem ou nao precisam ir no repositorio: fonte oficial, commit fixo
+    Install-SkillsGitHub 'lemomo-ai/lemo-opuscar' '439b98af08b04400f8fd8a8dd19cd773c0c96532' @{ 'lemo-opuscar' = 'plugin/skills/lemo-opuscar' }
+    Install-SkillsGitHub 'feitangyuan/onetake' '10ca725efa17697e31fd48394df0921b18509d97' @{ 'onetake' = '' }
+    $remotion = @{ 'remotion-best-practices' = 'skills/remotion-best-practices' }
+    foreach ($n in 'captions','create','docs','interactivity','license','maps','markup','multimedia','render','saas','studio','upgrade') {
+        $remotion["remotion-$n"] = "skills/remotion-$n"
+    }
+    Install-SkillsGitHub 'remotion-dev/skills' '2d814248b8204fd4ee081ec67a8d334f020a3b88' $remotion
     Write-Host "ok"
 }
 

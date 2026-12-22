@@ -135,3 +135,6 @@ vocabulario: "nomes proprios para o Whisper acertar"
 - Respeite `config/clientes/<cliente>.yaml` acima das preferencias gerais.
 - Nao envie arquivos de clientes a servicos externos sem autorizacao explicita.
 - Musica: use somente trilhas que o usuario forneceu/licenciou.
+
+## Motion design
+Antes de qualquer peca animada, ler `docs/motion-design.md` (qual skill usar e a base Remotion em `tools/remotion`).

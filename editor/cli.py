@@ -560,6 +560,11 @@ def main(argv=None):
     d = sp.add_parser("diagnostico")
     d.set_defaults(f=cmd_diagnostico)
     a = ap.parse_args(argv)
+    # o ffmpeg roda em outra pasta: caminho relativo precisa virar absoluto aqui
+    for k in ("entrada", "referencia", "receita", "roteiro", "musica"):
+        v = getattr(a, k, None)
+        if v and Path(v).exists():
+            setattr(a, k, str(Path(v).resolve()))
     a.f(a)
 
 

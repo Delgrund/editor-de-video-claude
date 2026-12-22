@@ -19,3 +19,6 @@ Comando principal: `/editar-video` (skill em `.claude/skills/editar-video`).
 `audio_tools.py` (beat sync, voz, Whisper) · `color.py` (cor) · `graphics.py` (motion graphics) ·
 `subtitles.py` e `legenda_dinamica.py` (legendas) · `render.py` (render/mix/export) · `qc.py` (controle de qualidade) ·
 `fcpxml.py` (projeto editavel) · `prefs.py` (preferencias) · `cli.py` (comandos). Detalhes em `README.md`.
+
+## Motion design
+Antes de qualquer peca animada, ler `docs/motion-design.md` (qual skill usar e a base Remotion em `tools/remotion`).

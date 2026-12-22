@@ -50,3 +50,24 @@ pypdf, skia-python (BSD-3); earshot (MIT). Opcionais: torch (BSD-3), transformer
 
 Remotion (usado por `remotion-motion-graphics`, instalado em cada projeto) tem licenca propria: gratuito para
 pessoas e empresas pequenas, pago acima disso. Veja remotion.dev/license.
+
+## Motion design
+
+| Skill | Origem @ commit | Licenca |
+|---|---|---|
+| pasteup | tmoody1973/pasteup @ 1e4bd86 | MIT |
+| parallax-doc | sanskarprajapati/parallax-doc @ 6580f0a | MIT (fonte Cormorant, OFL) |
+| kazi | syydaniel/kazi @ 1a4654c | MIT |
+| paper-cut | aijiduonadegou/Paper-Cut @ 4b77204 | MIT |
+| xingchen-vox-collage | Phantomlau3674/voxstylehub-steven @ 673d205 | MIT |
+| claude-animation | buildwithhanif/claude-animation-skill @ 4ddb8c8 | MIT |
+| motion-video-production | unclejobs-ai/motion-video-skill @ 5fe3cca | MIT |
+| animation-studio | i-afaqrashid/claude-animation-studio @ 84498ea | MIT (fontes OFL; Permanent Marker, Apache-2.0) |
+| elevenlabs-music, elevenlabs-sound-effects | elevenlabs/skills | MIT |
+| animation-base | John Heibel | MIT |
+| gbro-collage-broll | pyang5166/gbro-collage-broll | MIT |
+| diretor-de-reels, modelagem-de-reels, roteiro-e-pesquisa, storyboard-e-sincronizacao, revisao-e-entrega | deste projeto | MIT |
+
+Baixadas pelo instalador: lemo-opuscar (lemomo-ai/lemo-opuscar; licencas variam por arquivo), onetake
+(feitangyuan/onetake, PolyForm Noncommercial: so uso nao comercial), remotion-* (remotion-dev/skills, sem
+licenca declarada). Base `tools/remotion`: Remotion 4.0.541 (licenca propria) e React (MIT), via npm.

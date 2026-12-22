@@ -70,3 +70,25 @@ Thumbs.db
 desktop.ini
 *.bak
 *.bak_v*
+
+# arquivos que as skills de motion precisam para funcionar
+!.claude/skills/parallax-doc/template/**/*.png
+!.claude/skills/motion-video-production/references/assets/*.png
+
+!.claude/skills/animation-base/**/*.jpg
+# baixadas pelo instalador
+.claude/skills/lemo-opuscar/
+.claude/skills/onetake/
+.claude/skills/remotion-best-practices/
+.claude/skills/remotion-captions/
+.claude/skills/remotion-create/
+.claude/skills/remotion-docs/
+.claude/skills/remotion-interactivity/
+.claude/skills/remotion-license/
+.claude/skills/remotion-maps/
+.claude/skills/remotion-markup/
+.claude/skills/remotion-multimedia/
+.claude/skills/remotion-render/
+.claude/skills/remotion-saas/
+.claude/skills/remotion-studio/
+.claude/skills/remotion-upgrade/

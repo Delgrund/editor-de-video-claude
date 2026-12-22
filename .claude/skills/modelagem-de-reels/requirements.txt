@@ -1,0 +1,6 @@
+yt-dlp
+faster-whisper
+Pillow
+numpy
+imageio-ffmpeg
+playwright
